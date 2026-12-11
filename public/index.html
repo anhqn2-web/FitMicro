@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitMicro - Rèn Luyện Tinh Gọn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center p-4">
+
+  <!-- Mobile Container (390px Max Width - Figma Spec) -->
+  <div class="w-full max-w-[390px] min-h-[812px] bg-[#F8FAFC] flex flex-col border border-slate-200 rounded-[32px] overflow-hidden shadow-md relative pb-6">
+
+    <!-- Top Status Bar Simulation -->
+    <div class="w-full px-6 pt-3 pb-2 flex justify-between items-center text-[11px] font-semibold text-slate-700">
+      <span>9:41</span>
+      <div class="flex items-center space-x-1.5">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.79-1.79C9.07 19.66 10.48 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+        <span class="font-mono">5G</span>
+        <div class="w-5 h-2.5 border border-slate-700 rounded-sm p-0.5 flex items-center"><div class="h-full w-3.5 bg-slate-700 rounded-2xs"></div></div>
+      </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="px-6 py-2 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <div class="w-9 h-9 bg-emerald-600 rounded-full flex items-center justify-center text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold text-slate-900 leading-tight">FitMicro</h1>
+          <p class="text-[10px] text-slate-500 font-medium">10–20 min daily</p>
+        </div>
+      </div>
+      <button onclick="showStreakScreen()" class="flex items-center space-x-1 bg-[#FEF3C7] text-[#B45309] px-3 py-1.5 rounded-full text-[11px] font-bold shadow-2xs hover:bg-[#FDE68A] transition">
+        <span>🔥 7 Days • 140 pts</span>
+        <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-6 mt-3">
+
+      <!-- ================= VIEW 1: MAIN SCREEN ================= -->
+      <section id="mainView" class="block space-y-4">
+        <div>
+          <span class="text-[10px] font-bold text-emerald-600 tracking-wider uppercase">DAILY WORKOUT</span>
+          <h2 class="text-[28px] font-extrabold text-slate-900 leading-tight tracking-tight mt-0.5">Make moves.</h2>
+          <p class="text-xs text-slate-500 mt-1">A little movement goes a long way.</p>
+        </div>
+
+        <!-- Routine Config Card -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-bold text-slate-900">Build Today's Routine</h3>
+            <span class="p-1 bg-emerald-50 text-emerald-600 rounded-lg">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            </span>
+          </div>
+
+          <!-- Goal Selection -->
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Goal</label>
+            <div class="flex flex-wrap gap-1.5" id="goalContainer">
+              <button onclick="selectGoal('lose_fat')" id="goal-lose_fat" class="goal-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-emerald-600 bg-emerald-50 text-emerald-700 transition">Lose Fat</button>
+              <button onclick="selectGoal('gain_muscle')" id="goal-gain_muscle" class="goal-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">Build Strength</button>
+              <button onclick="selectGoal('relax')" id="goal-relax" class="goal-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">Stress Relief</button>
+            </div>
+          </div>
+
+          <!-- Duration Selection -->
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Duration</label>
+            <div class="flex gap-1.5" id="durationContainer">
+              <button onclick="selectDuration(10)" id="dur-10" class="dur-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-emerald-600 bg-emerald-50 text-emerald-700 transition">10m</button>
+              <button onclick="selectDuration(15)" id="dur-15" class="dur-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">15m</button>
+              <button onclick="selectDuration(20)" id="dur-20" class="dur-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">20m</button>
+            </div>
+          </div>
+
+          <!-- Location Selection -->
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Location</label>
+            <div class="flex gap-1.5" id="locationContainer">
+              <button onclick="selectLocation('home')" id="loc-home" class="loc-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-emerald-600 bg-emerald-50 text-emerald-700 transition">Home</button>
+              <button onclick="selectLocation('outdoor')" id="loc-outdoor" class="loc-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">Outdoor</button>
+            </div>
+          </div>
+
+          <!-- Fitness Level Selection -->
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Level</label>
+            <div class="flex gap-1.5" id="levelContainer">
+              <button onclick="selectLevel('beginner')" id="lvl-beginner" class="lvl-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-emerald-600 bg-emerald-50 text-emerald-700 transition">Beginner</button>
+              <button onclick="selectLevel('intermediate')" id="lvl-intermediate" class="lvl-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">Intermediate</button>
+              <button onclick="selectLevel('advanced')" id="lvl-advanced" class="lvl-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">Advanced</button>
+            </div>
+          </div>
+
+          <!-- Generate CTA -->
+          <button onclick="generatePlan()" class="w-full mt-2 py-3.5 bg-slate-900 text-white font-bold text-xs rounded-xl flex items-center justify-center space-x-2 hover:bg-slate-800 transition active:scale-98">
+            <span>Generate My Plan</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+
+        <!-- Post-Workout Tip Card -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-start space-x-3">
+          <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 5a7 7 0 100 14 7 7 0 000-14z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-[11px] font-bold text-slate-900">Post-Workout Nutrition Tip</h4>
+            <p class="text-[10px] text-slate-500 mt-0.5">Rehydrate and add a protein-rich snack.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 2: PLAN OVERVIEW ================= -->
+      <section id="planView" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <button onclick="goBackToMain()" class="p-1.5 hover:bg-slate-100 rounded-full">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h2 class="text-sm font-bold text-slate-900">Today's Plan</h2>
+          <span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-[10px] font-bold" id="planDurationBadge">15 min • ~120 kcal</span>
+        </div>
+
+        <div>
+          <span class="text-[10px] font-bold text-emerald-600 tracking-wider uppercase">YOUR ROUTINE</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-0.5" id="routineTitle">Quick full-body burn</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">6 exercises • 3 rounds • No equipment</p>
+        </div>
+
+        <div id="routineTimeline" class="space-y-4 max-h-[380px] overflow-y-auto pr-1">
+          <!-- Timelines will be injected dynamically -->
+        </div>
+
+        <button onclick="startWorkout()" class="w-full py-3.5 bg-emerald-600 text-white font-bold text-xs rounded-xl flex items-center justify-center space-x-2 hover:bg-emerald-700 transition active:scale-98">
+          <span>Start Workout</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </section>
+
+      <!-- ================= VIEW 3: WORKOUT TIMER ================= -->
+      <section id="workoutView" class="hidden space-y-4">
+        <div class="flex justify-between items-center text-[10px] font-bold text-emerald-600 uppercase tracking-wider">
+          <span>WORKOUT IN PROGRESS</span>
+          <span id="stepIndicator">Exercise 2 of 6</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="workoutProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 33%"></div>
+        </div>
+
+        <div class="text-center">
+          <h3 class="text-xl font-extrabold text-slate-900" id="workoutExName">High Knees</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5" id="workoutExCue">Drive your knees up, land softly.</p>
+        </div>
+
+        <!-- Video Player -->
+        <div class="relative aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-100 shadow-inner group">
+          <video id="workoutVideo" class="w-full h-full object-cover" autoplay loop muted playsinline src="">
+          </video>
+          <div class="absolute top-2.5 left-2.5 bg-slate-900/75 text-white px-2 py-1 rounded-md text-[8px] font-bold tracking-wider uppercase flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+            <span>INSTRUCTOR DEMO</span>
+          </div>
+        </div>
+
+        <!-- Circular Timer Ring -->
+        <div class="relative w-36 h-36 mx-auto flex flex-col items-center justify-center">
+          <svg class="w-full h-full transform -rotate-90">
+            <circle cx="72" cy="72" r="64" stroke="#E2E8F0" stroke-width="6" fill="transparent"/>
+            <circle id="timerRingCircle" cx="72" cy="72" r="64" stroke="#059669" stroke-width="6" fill="transparent" stroke-dasharray="402" stroke-dashoffset="0" class="transition-all duration-1000"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timerText" class="text-3xl font-black text-slate-900 font-mono">00:45</span>
+            <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">REMAINING</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button id="btnPause" onclick="togglePause()" class="py-3 bg-white border border-slate-200 text-slate-700 font-bold text-xs rounded-xl hover:bg-slate-50 transition">
+            Pause
+          </button>
+          <button onclick="nextExercise()" class="py-3 bg-slate-900 text-white font-bold text-xs rounded-xl flex items-center justify-center space-x-1.5 hover:bg-slate-800 transition">
+            <span>Next Exercise</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 4: STREAK SCREEN ================= -->
+      <section id="streakView" class="hidden space-y-4">
+        <div class="flex items-center space-x-2">
+          <button onclick="goBackToMain()" class="p-1.5 hover:bg-slate-100 rounded-full">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h2 class="text-sm font-bold text-slate-900">Streak & Progress</h2>
+        </div>
+
+        <!-- Streak Card -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 text-center space-y-3">
+          <div class="w-12 h-12 bg-[#FEF3C7] text-[#D97706] rounded-full flex items-center justify-center mx-auto text-xl">🔥</div>
+          <div>
+            <h3 class="text-2xl font-black text-slate-900 tracking-tight">7 Day Streak</h3>
+            <p class="text-[10px] text-slate-500">A week of showing up. Keep it going!</p>
+          </div>
+
+          <!-- Calendar strip -->
+          <div class="flex justify-between items-center pt-2">
+            <div class="text-center">
+              <span class="text-[9px] text-slate-400 font-medium">Mon</span>
+              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold mt-1">✓</div>
+            </div>
+            <div class="text-center">
+              <span class="text-[9px] text-slate-400 font-medium">Tue</span>
+              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold mt-1">✓</div>
+            </div>
+            <div class="text-center">
+              <span class="text-[9px] text-slate-400 font-medium">Wed</span>
+              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold mt-1">✓</div>
+            </div>
+            <div class="text-center">
+              <span class="text-[9px] text-slate-400 font-medium">Thu</span>
+              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold mt-1">✓</div>
+            </div>
+            <div class="text-center">
+              <span class="text-[9px] text-slate-400 font-medium">Fri</span>
+              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold mt-1">✓</div>
+            </div>
+            <div class="text-center">
+              <span class="text-[9px] text-slate-400 font-medium">Sat</span>
+              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold mt-1">✓</div>
+            </div>
+            <div class="text-center">
+              <span class="text-[9px] text-slate-400 font-medium">Sun</span>
+              <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold mt-1">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid stats -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-100">
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide">Total Points</span>
+            <p class="text-lg font-black text-slate-900 mt-1">140 <span class="text-xs text-slate-400 font-medium">pts</span></p>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-100">
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide">Workouts Completed</span>
+            <p class="text-lg font-black text-slate-900 mt-1">12</p>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="space-y-2">
+          <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Achievements</h4>
+          <div class="flex space-x-2 overflow-x-auto pb-1">
+            <div class="flex-shrink-0 bg-white p-2.5 rounded-xl border border-slate-100 text-center w-[85px]">
+              <span class="text-lg">⛳</span>
+              <p class="text-[9px] font-bold text-slate-800 mt-1">First Step</p>
+            </div>
+            <div class="flex-shrink-0 bg-white p-2.5 rounded-xl border border-slate-100 text-center w-[85px]">
+              <span class="text-lg">🔥</span>
+              <p class="text-[9px] font-bold text-slate-800 mt-1">7-Day Warrior</p>
+            </div>
+            <div class="flex-shrink-0 bg-white p-2.5 rounded-xl border border-slate-100 text-center w-[85px]">
+              <span class="text-lg">🏆</span>
+              <p class="text-[9px] font-bold text-slate-800 mt-1">1000 kcal Club</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 5: COMPLETION SCREEN ================= -->
+      <section id="completionView" class="hidden space-y-5 text-center py-4">
+        <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl shadow-sm">
+          ✓
+        </div>
+        <div>
+          <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">DAILY WORKOUT COMPLETE</span>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight mt-1">Workout Complete!</h3>
+          <p class="text-[11px] text-slate-500 px-4 mt-1">You showed up and put in the work. Take a breath and enjoy the win.</p>
+        </div>
+
+        <!-- Metrics Row -->
+        <div class="grid grid-cols-3 gap-2 bg-white p-3.5 rounded-2xl border border-slate-100">
+          <div>
+            <span class="text-[10px] font-bold text-slate-400">Points</span>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">+20</p>
+          </div>
+          <div class="border-x border-slate-100">
+            <span class="text-[10px] font-bold text-slate-400">kcal</span>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">~120</p>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-slate-400">Streak</span>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">8 Day 🔥</p>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <button onclick="goBackToMain()" class="w-full py-3.5 bg-slate-900 text-white font-bold text-xs rounded-xl flex items-center justify-center space-x-1.5 hover:bg-slate-800 transition">
+            <span>Back to Home</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+          <button onclick="showStreakScreen()" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 block mx-auto underline">
+            View Streak Details
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Indicator bar -->
+    <div class="w-full flex justify-center pt-2">
+      <div class="w-28 h-1 bg-slate-900 rounded-full opacity-60"></div>
+    </div>
+  </div>
+
+  <script>
+    // State Selection
+    let currentGoal = 'lose_fat';
+    let currentDuration = 10;
+    let currentLocation = 'home';
+    let currentLevel = 'beginner';
+
+    let exercises = [];
+    let currentIndex = 0;
+    let timer = null;
+    let timeLeft = 45;
+    let isPaused = false;
+
+    // Selection functions
+    function selectGoal(goal) {
+      currentGoal = goal;
+      updatePills('goal', goal);
+    }
+    function selectDuration(mins) {
+      currentDuration = mins;
+      updatePills('dur', mins);
+    }
+    function selectLocation(loc) {
+      currentLocation = loc;
+      updatePills('loc', loc);
+    }
+    function selectLevel(lvl) {
+      currentLevel = lvl;
+      updatePills('lvl', lvl);
+    }
+
+    function updatePills(prefix, value) {
+      document.querySelectorAll(`.${prefix}-pill`).forEach(btn => {
+        if (btn.id === `${prefix}-${value}`) {
+          btn.className = `${prefix}-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-emerald-600 bg-emerald-50 text-emerald-700 transition`;
+        } else {
+          btn.className = `${prefix}-pill px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition`;
+        }
+      });
+    }
+
+    // Navigation View switching
+    function switchView(viewId) {
+      ['mainView', 'planView', 'workoutView', 'streakView', 'completionView'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+    }
+
+    function goBackToMain() {
+      switchView('mainView');
+    }
+
+    function showStreakScreen() {
+      switchView('streakView');
+    }
+
+    // Generate Plan API
+    async function generatePlan() {
+      try {
+        const res = await fetch('/api/workout/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            goal: currentGoal,
+            time: currentDuration,
+            location: currentLocation,
+            level: currentLevel
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          exercises = data.exercises;
+          document.getElementById('planDurationBadge').innerText = `${currentDuration} min • ~120 kcal`;
+          
+          // Generate Grouped Timelines
+          const timeline = document.getElementById('routineTimeline');
+          timeline.innerHTML = '';
+
+          // Group by categories: Warm-up, Main, Cool-down
+          const phases = [
+            { title: 'Warm-up', icon: '🏃', items: exercises.slice(0, Math.max(1, Math.floor(exercises.length * 0.25))) },
+            { title: 'Main Workout', icon: '⚡', items: exercises.slice(Math.max(1, Math.floor(exercises.length * 0.25)), Math.floor(exercises.length * 0.8)) },
+            { title: 'Cool-down', icon: '🧘', items: exercises.slice(Math.floor(exercises.length * 0.8)) }
+          ];
+
+          phases.forEach(phase => {
+            if (phase.items.length === 0) return;
+            const groupDiv = document.createElement('div');
+            groupDiv.className = "space-y-2";
+            groupDiv.innerHTML = `
+              <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <span>${phase.icon} ${phase.title}</span>
+                <span>${phase.items.length} exercises</span>
+              </div>
+            `;
+            phase.items.forEach(ex => {
+              const itemDiv = document.createElement('div');
+              itemDiv.className = "flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-100";
+              itemDiv.innerHTML = `
+                <div class="flex items-center space-x-2.5">
+                  <div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center text-slate-400 text-xs font-bold">🎬</div>
+                  <div>
+                    <span class="text-[11px] font-bold text-slate-900">${ex.name}</span>
+                    <p class="text-[9px] text-slate-400">${ex.desc || 'Drive knees up, land softly.'}</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono text-slate-500 font-bold">${ex.duration}s</span>
+              `;
+              groupDiv.appendChild(itemDiv);
+            });
+            timeline.appendChild(groupDiv);
+          });
+
+          switchView('planView');
+        }
+      } catch (err) {
+        alert("Server error. Please run 'npm start' first.");
+        console.error(err);
+      }
+    }
+
+    // Start Workout
+    function startWorkout() {
+      switchView('workoutView');
+      currentIndex = 0;
+      loadExercise(currentIndex);
+    }
+
+    function loadExercise(index) {
+      if (index >= exercises.length) {
+        completeWorkout();
+        return;
+      }
+      const item = exercises[index];
+      document.getElementById('stepIndicator').innerText = `Exercise ${index + 1} of ${exercises.length}`;
+      document.getElementById('workoutProgressBar').style.width = `${((index + 1) / exercises.length) * 100}%`;
+      document.getElementById('workoutExName').innerText = item.name;
+      document.getElementById('workoutExCue').innerText = item.desc || "Maintain controlled breathing.";
+      
+      const videoEl = document.getElementById('workoutVideo');
+      videoEl.src = item.videoUrl || '';
+      videoEl.play().catch(() => {});
+
+      timeLeft = item.duration || 45;
+      updateTimerDisplay();
+      runTimer();
+    }
+
+    function runTimer() {
+      clearInterval(timer);
+      isPaused = false;
+      document.getElementById('btnPause').innerText = "Pause";
+
+      timer = setInterval(() => {
+        if (!isPaused) {
+          timeLeft--;
+          updateTimerDisplay();
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            currentIndex++;
+            loadExercise(currentIndex);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const min = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const sec = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('timerText').innerText = `${min}:${sec}`;
+
+      // Ring animation
+      const circle = document.getElementById('timerRingCircle');
+      const maxTime = exercises[currentIndex]?.duration || 45;
+      const pct = timeLeft / maxTime;
+      const offset = 402 * (1 - pct);
+      circle.style.strokeDashoffset = offset;
+    }
+
+    function togglePause() {
+      isPaused = !isPaused;
+      const videoEl = document.getElementById('workoutVideo');
+      if (isPaused) {
+        videoEl.pause();
+        document.getElementById('btnPause').innerText = "Resume";
+      } else {
+        videoEl.play();
+        document.getElementById('btnPause').innerText = "Pause";
+      }
+    }
+
+    function nextExercise() {
+      clearInterval(timer);
+      currentIndex++;
+      loadExercise(currentIndex);
+    }
+
+    async function completeWorkout() {
+      clearInterval(timer);
+      switchView('completionView');
+      try {
+        await fetch('/api/workout/complete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: 'guest', points: 20 })
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>

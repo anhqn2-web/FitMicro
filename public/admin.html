@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitMicro Admin - Exercise Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 md:p-8">
+  <main class="max-w-6xl mx-auto">
+    <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+      <div>
+        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">FitMicro team</p>
+        <h1 class="text-2xl font-bold text-slate-900">Exercise & video manager</h1>
+        <p class="text-sm text-slate-500">Add, preview, edit, and remove instructional exercises.</p>
+      </div>
+      <a href="/" class="text-sm text-slate-600 underline hover:text-slate-900">Open user app</a>
+    </header>
+
+    <div class="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-6">
+      <!-- Exercise form -->
+      <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex justify-between items-center mb-4">
+          <h2 id="formTitle" class="text-base font-semibold text-slate-900">Add exercise</h2>
+          <button id="cancelEdit" type="button" onclick="cancelEdit()" class="hidden text-xs text-slate-500 underline">Cancel edit</button>
+        </div>
+
+        <form id="exerciseForm" class="space-y-3">
+          <div>
+            <label for="name" class="block text-xs font-medium text-slate-600 mb-1">Name</label>
+            <input id="name" name="name" required maxlength="80" class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label for="description" class="block text-xs font-medium text-slate-600 mb-1">Description</label>
+            <textarea id="description" name="description" required rows="3" maxlength="300" class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="goal" class="block text-xs font-medium text-slate-600 mb-1">Goal / category</label>
+              <select id="goal" name="goal" required class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50">
+                <option value="lose_fat">Lose fat</option>
+                <option value="gain_muscle">Gain muscle</option>
+                <option value="relax">Relax</option>
+                <option value="all">All goals</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div>
+              <label for="location" class="block text-xs font-medium text-slate-600 mb-1">Location</label>
+              <select id="location" name="location" required class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50">
+                <option value="home">Home</option>
+                <option value="outdoor">Outdoor</option>
+                <option value="any">Any location</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label for="difficulty" class="block text-xs font-medium text-slate-600 mb-1">Difficulty</label>
+              <select id="difficulty" name="difficulty" required class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div>
+              <label for="phase" class="block text-xs font-medium text-slate-600 mb-1">Phase</label>
+              <select id="phase" name="phase" required class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50">
+                <option value="warmup">Warm-up</option>
+                <option value="main">Main</option>
+                <option value="cooldown">Cool-down</option>
+              </select>
+            </div>
+            <div>
+              <label for="duration" class="block text-xs font-medium text-slate-600 mb-1">Seconds</label>
+              <input id="duration" name="duration" type="number" min="10" max="900" required value="45" class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50" />
+            </div>
+          </div>
+
+          <div>
+            <label for="video" class="block text-xs font-medium text-slate-600 mb-1">Upload .mp4 or .webm</label>
+            <input id="video" name="video" type="file" accept=".mp4,.webm,video/mp4,video/webm" class="w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-xs file:text-white" />
+          </div>
+          <div>
+            <label for="videoUrl" class="block text-xs font-medium text-slate-600 mb-1">Or external video URL</label>
+            <input id="videoUrl" name="videoUrl" type="text" placeholder="https://... or /uploads/videos/file.mp4" class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50" />
+          </div>
+
+          <div class="aspect-video rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center">
+            <video id="videoPreview" class="hidden w-full h-full object-cover" muted controls playsinline></video>
+            <p id="previewPlaceholder" class="text-xs text-slate-500">Video preview appears here.</p>
+          </div>
+
+          <p id="formStatus" class="hidden text-xs" role="status"></p>
+          <button id="submitBtn" type="submit" class="w-full py-3 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700">
+            Save exercise
+          </button>
+        </form>
+      </section>
+
+      <!-- Library -->
+      <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-semibold text-slate-900">Exercise library</h2>
+          <button type="button" onclick="loadExercises()" class="text-xs text-slate-500 underline">Refresh</button>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2 mb-4">
+          <select id="filterGoal" onchange="loadExercises()" class="p-2 text-xs border border-slate-300 rounded-lg bg-slate-50">
+            <option value="">All goals</option>
+            <option value="lose_fat">Lose fat</option>
+            <option value="gain_muscle">Gain muscle</option>
+            <option value="relax">Relax</option>
+            <option value="all">All goals exercise</option>
+            <option value="custom">Custom</option>
+          </select>
+          <select id="filterLocation" onchange="loadExercises()" class="p-2 text-xs border border-slate-300 rounded-lg bg-slate-50">
+            <option value="">All locations</option>
+            <option value="home">Home</option>
+            <option value="outdoor">Outdoor</option>
+          </select>
+        </div>
+        <div id="exerciseList" class="space-y-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let editingId = null;
+    let previewObjectUrl = null;
+
+    const form = document.getElementById('exerciseForm');
+    const videoInput = document.getElementById('video');
+    const videoUrlInput = document.getElementById('videoUrl');
+    const preview = document.getElementById('videoPreview');
+    const placeholder = document.getElementById('previewPlaceholder');
+
+    videoInput.addEventListener('change', () => {
+      const file = videoInput.files[0];
+      if (file) {
+        if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = URL.createObjectURL(file);
+        setPreview(previewObjectUrl);
+      }
+    });
+
+    videoUrlInput.addEventListener('input', () => {
+      if (!videoInput.files.length && videoUrlInput.value) setPreview(videoUrlInput.value);
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = document.getElementById('formStatus');
+      const submit = document.getElementById('submitBtn');
+      status.className = 'text-xs text-slate-500';
+      status.textContent = 'Saving...';
+      status.classList.remove('hidden');
+      submit.disabled = true;
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(editingId ? `/api/exercises/${editingId}` : '/api/exercises', {
+          method: editingId ? 'PUT' : 'POST',
+          body: formData
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.message || 'Unable to save exercise.');
+        status.className = 'text-xs text-emerald-600';
+        status.textContent = editingId ? 'Exercise updated.' : 'Exercise added.';
+        cancelEdit();
+        await loadExercises();
+      } catch (error) {
+        status.className = 'text-xs text-red-600';
+        status.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    function setPreview(url) {
+      preview.src = url;
+      preview.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+    }
+
+    function clearPreview() {
+      preview.pause();
+      preview.removeAttribute('src');
+      preview.load();
+      preview.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+    }
+
+    async function loadExercises() {
+      const list = document.getElementById('exerciseList');
+      list.textContent = 'Loading...';
+      const params = new URLSearchParams();
+      const goal = document.getElementById('filterGoal').value;
+      const location = document.getElementById('filterLocation').value;
+      if (goal) params.set('goal', goal);
+      if (location) params.set('location', location);
+
+      try {
+        const response = await fetch(`/api/exercises?${params}`);
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.message || 'Unable to load exercises.');
+        list.replaceChildren();
+        if (!data.exercises.length) {
+          const empty = document.createElement('p');
+          empty.className = 'text-xs text-slate-500';
+          empty.textContent = 'No exercises match this filter.';
+          list.appendChild(empty);
+          return;
+        }
+
+        data.exercises.forEach((exercise) => {
+          const card = document.createElement('article');
+          card.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50';
+          const top = document.createElement('div');
+          top.className = 'flex justify-between gap-3';
+          const details = document.createElement('div');
+          const name = document.createElement('h3');
+          name.className = 'text-sm font-semibold text-slate-900';
+          name.textContent = exercise.name;
+          const meta = document.createElement('p');
+          meta.className = 'text-[11px] text-slate-500';
+          meta.textContent = `${exercise.goal} • ${exercise.location} • ${exercise.difficulty} • ${exercise.phase} • ${exercise.duration}s`;
+          details.append(name, meta);
+          const actions = document.createElement('div');
+          actions.className = 'flex gap-2';
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.className = 'text-xs text-emerald-700 underline';
+          edit.textContent = 'Edit';
+          edit.addEventListener('click', () => editExercise(exercise));
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'text-xs text-red-600 underline';
+          remove.textContent = 'Delete';
+          remove.addEventListener('click', () => deleteExercise(exercise.id, exercise.name));
+          actions.append(edit, remove);
+          top.append(details, actions);
+          const description = document.createElement('p');
+          description.className = 'mt-2 text-xs text-slate-600';
+          description.textContent = exercise.description;
+          card.append(top, description);
+          list.appendChild(card);
+        });
+      } catch (error) {
+        list.textContent = error.message;
+      }
+    }
+
+    function editExercise(exercise) {
+      editingId = exercise.id;
+      document.getElementById('formTitle').textContent = 'Edit exercise';
+      document.getElementById('cancelEdit').classList.remove('hidden');
+      document.getElementById('submitBtn').textContent = 'Update exercise';
+      document.getElementById('name').value = exercise.name;
+      document.getElementById('description').value = exercise.description;
+      document.getElementById('goal').value = exercise.goal;
+      document.getElementById('location').value = exercise.location;
+      document.getElementById('difficulty').value = exercise.difficulty;
+      document.getElementById('phase').value = exercise.phase;
+      document.getElementById('duration').value = exercise.duration;
+      videoUrlInput.value = exercise.videoUrl || '';
+      videoInput.value = '';
+      if (exercise.videoUrl) setPreview(exercise.videoUrl);
+      else clearPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      form.reset();
+      document.getElementById('duration').value = 45;
+      document.getElementById('formTitle').textContent = 'Add exercise';
+      document.getElementById('cancelEdit').classList.add('hidden');
+      document.getElementById('submitBtn').textContent = 'Save exercise';
+      clearPreview();
+    }
+
+    async function deleteExercise(id, name) {
+      if (!confirm(`Delete "${name}"?`)) return;
+      try {
+        const response = await fetch(`/api/exercises/${id}`, { method: 'DELETE' });
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.message || 'Unable to delete exercise.');
+        await loadExercises();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    loadExercises();
+  </script>
+</body>
+</html>

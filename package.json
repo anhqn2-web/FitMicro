@@ -1,0 +1,24 @@
+{
+  "name": "fitmicro",
+  "version": "2.0.0",
+  "description": "Daily workout prototype with JSON persistence and exercise video management.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "fitness",
+    "express",
+    "workout"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multer": "^2.0.2"
+  }
+}

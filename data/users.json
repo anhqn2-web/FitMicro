@@ -1,0 +1,73 @@
+{
+  "users": [
+    {
+      "id": "guest",
+      "preferences": {
+        "goal": "gain_muscle",
+        "customGoal": "",
+        "time": 20,
+        "location": "home",
+        "fitnessLevel": "beginner",
+        "updatedAt": "2026-12-11T17:06:17.115Z"
+      },
+      "completedWorkouts": [
+        {
+          "completedAt": "2026-12-11T15:54:22.842Z",
+          "goal": "lose_fat",
+          "durationMinutes": 10,
+          "exerciseIds": [
+            "warm-arm-circles",
+            "warm-march-home",
+            "exercise-1797004423335-554263613",
+            "main-jog-in-place",
+            "main-mountain-climbers",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "cool-cat-cow",
+            "cool-quad-stretch"
+          ]
+        },
+        {
+          "completedAt": "2026-12-11T16:14:22.759Z",
+          "goal": "lose_fat",
+          "durationMinutes": 10,
+          "exerciseIds": [
+            "warm-arm-circles",
+            "warm-march-home",
+            "warm-jumping-jacks",
+            "main-jog-in-place",
+            "main-mountain-climbers",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "main-jog-in-place",
+            "cool-cat-cow",
+            "cool-quad-stretch"
+          ]
+        },
+        {
+          "completedAt": "2026-12-11T17:06:41.033Z",
+          "goal": "",
+          "durationMinutes": 0,
+          "exerciseIds": []
+        }
+      ],
+      "completedDates": [
+        "2026-12-11"
+      ],
+      "points": 60,
+      "createdAt": "2026-12-11T15:54:03.038Z"
+    }
+  ]
+}

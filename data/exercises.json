@@ -1,0 +1,180 @@
+{
+  "exercises": [
+    {
+      "id": "warm-march-home",
+      "name": "March in Place",
+      "description": "Lift your knees gently and keep a steady rhythm.",
+      "goal": "all",
+      "location": "home",
+      "difficulty": "beginner",
+      "phase": "warmup",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "warm-arm-circles",
+      "name": "Arm Circles",
+      "description": "Make controlled circles to loosen your shoulders.",
+      "goal": "all",
+      "location": "any",
+      "difficulty": "beginner",
+      "phase": "warmup",
+      "duration": 30,
+      "videoUrl": ""
+    },
+    {
+      "id": "warm-jumping-jacks",
+      "name": "Jumping Jacks",
+      "description": "Open your arms and legs with a light, controlled rhythm.",
+      "goal": "lose_fat",
+      "location": "any",
+      "difficulty": "intermediate",
+      "phase": "warmup",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-high-knees",
+      "name": "High Knees",
+      "description": "Drive your knees upward while staying light on your feet.",
+      "goal": "lose_fat",
+      "location": "outdoor",
+      "difficulty": "intermediate",
+      "phase": "main",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-jog-in-place",
+      "name": "Jog in Place",
+      "description": "Jog gently with relaxed shoulders and a steady pace.",
+      "goal": "lose_fat",
+      "location": "home",
+      "difficulty": "beginner",
+      "phase": "main",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-mountain-climbers",
+      "name": "Mountain Climbers",
+      "description": "Alternate your knees toward your chest from a strong plank.",
+      "goal": "lose_fat",
+      "location": "home",
+      "difficulty": "advanced",
+      "phase": "main",
+      "duration": 40,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-squats",
+      "name": "Bodyweight Squats",
+      "description": "Sit your hips back, keep your chest tall, and stand smoothly.",
+      "goal": "gain_muscle",
+      "location": "any",
+      "difficulty": "beginner",
+      "phase": "main",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-pushups",
+      "name": "Push-ups",
+      "description": "Lower with control and press the floor away.",
+      "goal": "gain_muscle",
+      "location": "home",
+      "difficulty": "intermediate",
+      "phase": "main",
+      "duration": 40,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-lunges",
+      "name": "Alternating Lunges",
+      "description": "Step into a strong lunge and return with control.",
+      "goal": "gain_muscle",
+      "location": "any",
+      "difficulty": "intermediate",
+      "phase": "main",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-plank",
+      "name": "Forearm Plank",
+      "description": "Keep your body in one line and breathe steadily.",
+      "goal": "gain_muscle",
+      "location": "home",
+      "difficulty": "advanced",
+      "phase": "main",
+      "duration": 35,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-walk",
+      "name": "Brisk Walk",
+      "description": "Walk with purposeful steps and relaxed posture.",
+      "goal": "relax",
+      "location": "outdoor",
+      "difficulty": "beginner",
+      "phase": "main",
+      "duration": 60,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-yoga-flow",
+      "name": "Gentle Yoga Flow",
+      "description": "Move through comfortable poses with slow breathing.",
+      "goal": "relax",
+      "location": "home",
+      "difficulty": "beginner",
+      "phase": "main",
+      "duration": 60,
+      "videoUrl": ""
+    },
+    {
+      "id": "main-side-stretch",
+      "name": "Standing Side Stretch",
+      "description": "Lengthen one side of your body, then switch.",
+      "goal": "relax",
+      "location": "any",
+      "difficulty": "beginner",
+      "phase": "main",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "cool-cat-cow",
+      "name": "Cat-Cow Stretch",
+      "description": "Move slowly between rounded and long-spine positions.",
+      "goal": "all",
+      "location": "home",
+      "difficulty": "beginner",
+      "phase": "cooldown",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "cool-quad-stretch",
+      "name": "Standing Quad Stretch",
+      "description": "Hold your ankle gently and keep both knees close.",
+      "goal": "all",
+      "location": "any",
+      "difficulty": "beginner",
+      "phase": "cooldown",
+      "duration": 45,
+      "videoUrl": ""
+    },
+    {
+      "id": "cool-child-pose",
+      "name": "Child's Pose",
+      "description": "Rest your hips back and breathe deeply into your back.",
+      "goal": "relax",
+      "location": "home",
+      "difficulty": "beginner",
+      "phase": "cooldown",
+      "duration": 60,
+      "videoUrl": ""
+    }
+  ]
+}
